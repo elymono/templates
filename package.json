@@ -1,7 +1,7 @@
 {
   "name": "elysia-stack-templates",
-  "version": "1.0.0",
+  "version": "2026.12.24",
   "private": true,
-  "description": "Official Elysia-Stack project templates",
+  "description": "Official Elysia-Stack templates and module registry",
   "license": "MIT"
 }

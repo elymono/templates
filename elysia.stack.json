@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "name": "elysia-stack-templates",
+  "description": "Official Elysia-Stack templates and registry",
+  "templates": {
+    "base": {
+      "name": "Base Stack",
+      "description": "Full-stack skeleton: apps/api (Elysia), apps/web (Next.js), packages/db, packages/ui, deploy/",
+      "defaultProjectName": "my-app",
+      "notes": [],
+      "dir": "templates/base"
+    }
+  },
+  "stacks": {
+    "api": {
+      "title": "API starter",
+      "description": "A typed API with background jobs, security headers and a web shell.",
+      "providers": {
+        "queue": "queue-db"
+      },
+      "modules": ["security"]
+    },
+    "saas": {
+      "title": "SaaS starter",
+      "description": "Sign-in, organizations, plans, background jobs, security headers and request limits.",
+      "providers": {
+        "queue": "queue-db",
+        "mailer": "mail-console",
+        "cache": "cache-memory"
+      },
+      "modules": ["auth", "tenancy", "billing", "security", "rate-limit"]
+    }
+  }
+}

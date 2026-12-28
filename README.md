@@ -1,36 +1,38 @@
 # Elysia-Stack Templates
 
-Official project templates for [`@elysia-stack/cli`](https://github.com/Elysia-Stack/elysia-stack).
+Official project templates and module registry for [`@elysia-stack/cli`](https://github.com/Elysia-Stack/elysia-stack).
 
 ## Layout
 
 ```text
 templates/
-└── api/      Minimal API with Core, config and health check
+└── base/          Full-stack skeleton (apps/api, apps/web, packages/db, packages/ui, deploy/)
+registry/
+├── index.json     Module and stack index
+├── modules/       Feature modules (<name>/module.json + contract/server/web)
+├── providers/     Provider modules (<name>/module.json)
+└── stacks/        Starter definitions (api, saas)
+elysia.stack.json  Root index: template metadata and starter list
 ```
 
-Each top-level directory is one template. The `<id>` is the directory name (`api`).
-Metadata (display name, description, notes) lives in `template.json`.
+`elysia.stack.json` is the root index read by the CLI. It maps each template
+id to its directory (`dir`, relative to the repo root) plus display metadata,
+and lists the available stacks.
 
 ## Usage
 
 ```bash
-elysia-stack create my-app --template api
+elysia-stack create my-app --template base
 ```
+
+The CLI clones this repository (shallow) into `~/.cache/elysia-stack/templates`
+and resolves the template directory from `elysia.stack.json`.
 
 ## Adding a template
 
-Create `api/<id>/` with a `package.json`, `src/`, `config/` and `tsconfig.json`,
-plus an optional `template.json`:
-
-```json
-{
-  "name": "API Starter",
-  "description": "Minimal API with Core, config and health check",
-  "defaultProjectName": "my-api",
-  "notes": []
-}
-```
+1. Add `templates/<id>/` with its files.
+2. Register it in `elysia.stack.json` under `templates` with `name`,
+   `description`, `defaultProjectName`, `notes`, and `dir`.
 
 Use `__PROJECT_NAME__` as the placeholder for the generated project's name.
 

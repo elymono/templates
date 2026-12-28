@@ -1,0 +1,18 @@
+{
+  "name": "__PROJECT_NAME__",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "elysia-stack dev",
+    "gen": "elysia-stack gen",
+    "migrate": "elysia-stack migrate",
+    "doctor": "elysia-stack doctor",
+    "build": "elysia-stack build",
+    "typecheck": "bun x tsc --noEmit",
+    "test": "elysia-stack test"
+  },
+  "devDependencies": {
+    "@elysia-stack/cli": "2026.12.24",
+    "typescript": "5.9.3"
+  }
+}
