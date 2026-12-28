@@ -5,8 +5,8 @@
   "private": true,
   "scripts": {
     "dev": "bun --watch src/index.ts",
-    "build": "elysia-stack build",
-    "start": "elysia-stack start",
+    "build": "create-elysia-stack build",
+    "start": "create-elysia-stack start",
     "typecheck": "bun x tsc --noEmit"
   },
   "dependencies": {

@@ -3,13 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "elysia-stack dev",
-    "gen": "elysia-stack gen",
-    "migrate": "elysia-stack migrate",
-    "doctor": "elysia-stack doctor",
-    "build": "elysia-stack build",
+    "dev": "create-elysia-stack dev",
+    "gen": "create-elysia-stack gen",
+    "migrate": "create-elysia-stack migrate",
+    "doctor": "create-elysia-stack doctor",
+    "build": "create-elysia-stack build",
     "typecheck": "bun x tsc --noEmit",
-    "test": "elysia-stack test"
+    "test": "create-elysia-stack test"
   },
   "devDependencies": {
     "@elysia-stack/cli": "^0.1.0",
