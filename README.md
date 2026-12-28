@@ -36,4 +36,6 @@ and resolves the template directory from `elysia.stack.json`.
 
 Use `__PROJECT_NAME__` as the placeholder for the generated project's name.
 
-Keep template dependency versions exact (no `^`, `~`, `latest` or `file:`).
+Official `@elysia-stack/*` dependencies use a `>=` floor (`>=2026.12.24-1`) so any
+later publish installs without editing templates. Third-party deps stay exact.
+No `file:` references.

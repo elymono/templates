@@ -12,7 +12,7 @@
     "test": "elysia-stack test"
   },
   "devDependencies": {
-    "@elysia-stack/cli": "2026.12.24",
+    "@elysia-stack/cli": ">=2026.12.24-1",
     "typescript": "5.9.3"
   }
 }
