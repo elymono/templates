@@ -1,6 +1,6 @@
 # Elymono Templates
 
-Official project templates and module registry for [`@elymono/create-stack`](https://github.com/elymono/elysia-stack).
+Official project templates and module registry for [`@elymono/create-stack`](https://github.com/elymono/elymono).
 
 ## Layout
 

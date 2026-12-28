@@ -1,6 +1,6 @@
 # __PROJECT_NAME__
 
-A minimal [Elymono](https://github.com/elymono/elysia-stack) API.
+A minimal [Elymono](https://github.com/elymono/elymono) API.
 
 ## Commands
 
