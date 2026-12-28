@@ -5,7 +5,7 @@
 // so the module can be instantiated more than once without sharing state.
 
 import { Elysia, t } from 'elysia'
-import { useLogger } from '@elysia-stack/logger'
+import { useLogger } from '@elymono/logger'
 import { resolve } from '../../shared/di.js'
 import { HELLO_SERVICE_KEY, type HelloService } from './hello.service.js'
 

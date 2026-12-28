@@ -3,7 +3,7 @@
 // Owns everything that only makes sense for a running process: starting the
 // HTTP server, handling termination signals and releasing resources.
 
-import { LOGGER_KEY, type Logger } from '@elysia-stack/logger'
+import { LOGGER_KEY, type Logger } from '@elymono/logger'
 import { createApp } from './app.js'
 
 const app = createApp()

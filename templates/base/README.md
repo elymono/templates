@@ -1,6 +1,6 @@
 # __PROJECT_NAME__
 
-Elysia-Stack full-stack project.
+Elymono full-stack project.
 
 ```text
 apps/
@@ -11,7 +11,7 @@ packages/
 └── ui/         Shared UI components (@stack/ui)
 modules/        Installed feature modules
 deploy/         compose.yaml, helm chart
-elysia.stack.json   project selection
+elymono.stack.json   project selection
 elysia.lock.json    installed modules and integrity
 ```
 

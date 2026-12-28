@@ -4,8 +4,8 @@
 // logger, both resolved from the container. It is registered as a singleton
 // and released by the container on shutdown through Symbol.asyncDispose.
 
-import { defineProvider } from '@elysia-stack/core'
-import { LOGGER_KEY, type Logger } from '@elysia-stack/logger'
+import { defineProvider } from '@elymono/core'
+import { LOGGER_KEY, type Logger } from '@elymono/logger'
 import { APP_CONFIG_KEY, type AppConfig } from '../../config/schema.js'
 
 export const HELLO_SERVICE_KEY = 'hello.service'

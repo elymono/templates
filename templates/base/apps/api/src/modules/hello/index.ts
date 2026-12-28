@@ -4,7 +4,7 @@
 // modules it depends on. Core sorts modules by `imports` before registering
 // anything.
 
-import { defineModule, type AppModule } from '@elysia-stack/core'
+import { defineModule, type AppModule } from '@elymono/core'
 import { helloServiceProvider } from './hello.service.js'
 import { createHelloRoutes } from './hello.routes.js'
 

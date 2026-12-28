@@ -4,8 +4,8 @@
 // started here: no listening socket, no process signal handler, no exit.
 // That keeps the graph importable from tests without side effects.
 
-import { defineApp, type AppHandle } from '@elysia-stack/core'
-import { createLoggerModule, type LoggerConfig } from '@elysia-stack/logger'
+import { defineApp, type AppHandle } from '@elymono/core'
+import { createLoggerModule, type LoggerConfig } from '@elymono/logger'
 import { AppConfigSchema } from './config/schema.js'
 import { createHelloModule } from './modules/hello/index.js'
 

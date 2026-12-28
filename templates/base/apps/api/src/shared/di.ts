@@ -1,6 +1,6 @@
 // src/shared/di.ts — Request-scoped dependency resolution.
 //
-// Elysia-Stack decorates the Elysia handler context with `di.scope`, the
+// Elymono decorates the Elysia handler context with `di.scope`, the
 // InferDI scope created for the current request. Resolving through it —
 // rather than capturing instances in module scope — keeps services per
 // application and lets Core own their lifetime.

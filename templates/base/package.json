@@ -3,16 +3,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "create-elysia-stack dev",
-    "gen": "create-elysia-stack gen",
-    "migrate": "create-elysia-stack migrate",
-    "doctor": "create-elysia-stack doctor",
-    "build": "create-elysia-stack build",
+    "dev": "elymono dev",
+    "gen": "elymono gen",
+    "migrate": "elymono migrate",
+    "doctor": "elymono doctor",
+    "build": "elymono build",
     "typecheck": "bun x tsc --noEmit",
-    "test": "create-elysia-stack test"
+    "test": "elymono test"
   },
   "devDependencies": {
-    "@elysia-stack/cli": "^0.1.0",
+    "@elymono/create-stack": "^0.1.0",
     "typescript": "5.9.3"
   }
 }
