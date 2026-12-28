@@ -1,0 +1,6 @@
+{
+  "name": "API Starter",
+  "description": "Minimal API with Core, config and health check",
+  "defaultProjectName": "my-api",
+  "notes": []
+}
