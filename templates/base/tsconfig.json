@@ -1,0 +1,27 @@
+{
+  "extends": "@elymono/tsconfig/base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": [
+      "bun"
+    ],
+    "jsx": "react-jsx",
+    "lib": [
+      "ESNext",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "allowJs": true
+  },
+  "include": [
+    "apps/api/src/**/*.ts",
+    "apps/web/src/**/*.ts",
+    "apps/web/src/**/*.tsx",
+    "packages/db/src/**/*.ts"
+  ],
+  "exclude": [
+    "**/node_modules",
+    "**/dist",
+    "**/.next"
+  ]
+}

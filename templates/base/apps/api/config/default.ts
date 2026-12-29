@@ -18,4 +18,13 @@ export default {
   hello: {
     greeting: 'Hello',
   },
+
+  web: {
+    /** Public origin of the web app; used for cookies and auth redirects. */
+    origin: 'http://localhost:3100',
+  },
+
+  database: {
+    url: './data/app.db',
+  },
 }

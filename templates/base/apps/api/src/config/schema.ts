@@ -18,6 +18,16 @@ export const AppConfigSchema = t.Object({
       greeting: t.Optional(t.String()),
     }),
   ),
+  web: t.Optional(
+    t.Object({
+      origin: t.Optional(t.String()),
+    }),
+  ),
+  database: t.Optional(
+    t.Object({
+      url: t.Optional(t.String()),
+    }),
+  ),
 })
 
 /**
@@ -31,6 +41,12 @@ export interface AppConfig {
   }
   hello?: {
     greeting?: string
+  }
+  web?: {
+    origin?: string
+  }
+  database?: {
+    url?: string
   }
 }
 

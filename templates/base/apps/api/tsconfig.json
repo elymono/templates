@@ -1,12 +1,4 @@
 {
-  "compilerOptions": {
-    "target": "ESNext",
-    "module": "ESNext",
-    "moduleResolution": "bundler",
-    "strict": true,
-    "noUncheckedIndexedAccess": true,
-    "skipLibCheck": true,
-    "types": ["bun"]
-  },
+  "extends": "@elymono/tsconfig/base.json",
   "include": ["src/**/*.ts", "config/**/*.ts"]
 }

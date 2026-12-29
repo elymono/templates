@@ -2,6 +2,10 @@
   "name": "__PROJECT_NAME__",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
     "dev": "elymono dev",
     "gen": "elymono gen",
@@ -13,6 +17,8 @@
   },
   "devDependencies": {
     "@elymono/create-stack": "^0.1.0",
+    "@elymono/tsconfig": "^0.1.0",
+    "@types/bun": "1.3.4",
     "typescript": "5.9.3"
   }
 }

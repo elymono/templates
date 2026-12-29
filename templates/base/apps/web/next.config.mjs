@@ -5,7 +5,9 @@ const nextConfig = {
   output: 'standalone',
   transpilePackages: ['@stack/ui'],
   async rewrites() {
-    return [{ source: '/api/:path*', destination: `${API_INTERNAL_URL}/api/:path*` }]
+    return [
+      { source: '/api/:path*', destination: `${API_INTERNAL_URL}/api/:path*` },
+    ]
   },
 }
 

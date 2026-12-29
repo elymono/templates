@@ -35,6 +35,7 @@ and resolves the template directory from `elymono.stack.json`.
    `description`, `defaultProjectName`, `notes`, and `dir`.
 
 Use `__PROJECT_NAME__` as the placeholder for the generated project's name.
+Each app extends `@elymono/tsconfig/base.json` (no copied `tsconfig.base.json`).
 
 Official `@elymono/*` dependencies use a caret range (`^0.1.0`) so any
 later patch/minor publish installs without editing templates. Third-party deps
