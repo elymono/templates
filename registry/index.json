@@ -6,7 +6,13 @@
       "name": "tenancy",
       "version": "0.1.0",
       "title": "Tenancy",
-      "description": "Organizations, members and invitations on top of the signed-in user."
+      "description": "Organizations, members and invitations on top of the signed-in user.",
+      "source": {
+        "type": "git",
+        "repo": "https://github.com/elymono/modules.git",
+        "path": "modules/tenancy",
+        "ref": "main"
+      }
     }
   ],
   "stacks": [
