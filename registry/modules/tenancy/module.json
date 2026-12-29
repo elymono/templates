@@ -1,0 +1,39 @@
+{
+  "name": "tenancy",
+  "version": "0.1.0",
+  "title": "Tenancy",
+  "description": "Organizations, memberships and invitations on top of the signed-in user.",
+  "provides": [
+    "tenancy"
+  ],
+  "requires": [
+    "db",
+    "auth"
+  ],
+  "optional": [],
+  "server": {
+    "entry": "./server/src/index.ts"
+  },
+  "web": {
+    "next": {
+      "routes": {
+        "/orgs": {
+          "page": "./web/pages/orgs.tsx",
+          "layout": "app"
+        }
+      }
+    }
+  },
+  "env": {},
+  "dependencies": {
+    "server": {
+      "@elymono/core": "^0.1.0",
+      "@elymono/auth": "^0.1.0",
+      "@stack/db": "workspace:*",
+      "drizzle-orm": "^0.45.4",
+      "elysia": "2.0.0-rc.7"
+    },
+    "web": {},
+    "contract": {}
+  }
+}

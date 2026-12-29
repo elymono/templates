@@ -3,6 +3,9 @@
 // The browser talks to the API through Next's rewrite (/api/* -> API), so
 // server components fetch the same paths against API_INTERNAL_URL and forward
 // the visitor's cookie header to keep their session.
+//
+// Domain APIs (organizations, billing, ...) belong to module packages and
+// live in `apps/web/src/modules/<module>/` once installed — not here.
 
 export const API_URL = process.env.API_INTERNAL_URL ?? 'http://localhost:3000'
 
@@ -11,24 +14,6 @@ export interface SessionUser {
   name: string | null
   email: string
   image?: string | null
-}
-
-export type OrgRole = 'owner' | 'admin' | 'member'
-
-export interface OrgSummary {
-  id: string
-  name: string
-  slug: string
-  personal: boolean
-  role: OrgRole
-  memberCount: number
-}
-
-export interface OrgMember {
-  userId: string
-  name: string
-  email: string
-  role: OrgRole
 }
 
 export class ApiError extends Error {
@@ -41,15 +26,14 @@ export class ApiError extends Error {
   }
 }
 
-export interface ApiResult<T> {
-  ok: true
-  data: T
-}
+export type ApiResult<T> =
+  | { ok: true; data: T }
+  | { ok: false; error: ApiError }
 
 export async function apiFetch<T>(
   path: string,
   init: RequestInit & { headers?: HeadersInit } = {}
-): Promise<ApiResult<T> | { ok: false; error: ApiError }> {
+): Promise<ApiResult<T>> {
   try {
     const res = await fetch(`${API_URL}${path}`, {
       ...init,
@@ -68,27 +52,10 @@ export async function apiFetch<T>(
   }
 }
 
+/** `/api/me` is served by @elymono/auth itself (no module needed). */
 export async function getSession(cookieHeader: string | null): Promise<SessionUser | null> {
   const result = await apiFetch<{ user: SessionUser | null }>('/api/me', {
     headers: cookieHeader ? { cookie: cookieHeader } : {},
   })
   return result.ok ? result.data.user : null
-}
-
-export async function getOrgs(cookieHeader: string | null): Promise<OrgSummary[]> {
-  const result = await apiFetch<{ orgs: OrgSummary[] }>('/api/tenancy/orgs', {
-    headers: cookieHeader ? { cookie: cookieHeader } : {},
-  })
-  return result.ok ? result.data.orgs : []
-}
-
-export async function getMembers(
-  orgId: string,
-  cookieHeader: string | null
-): Promise<OrgMember[]> {
-  const result = await apiFetch<{ members: OrgMember[] }>(
-    `/api/tenancy/orgs/${encodeURIComponent(orgId)}/members`,
-    { headers: cookieHeader ? { cookie: cookieHeader } : {} }
-  )
-  return result.ok ? result.data.members : []
 }

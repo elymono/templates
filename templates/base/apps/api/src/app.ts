@@ -3,6 +3,10 @@
 // Builds the module graph and returns the application handle. Nothing is
 // started here: no listening socket, no process signal handler, no exit.
 // That keeps the graph importable from tests without side effects.
+//
+// Business modules are NOT defined in this template. They are installed as
+// separate module packages (`elymono add <name>`) into `modules/<name>/` and
+// aggregated by `elymono gen` into `src/modules.gen.ts`.
 
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -12,8 +16,7 @@ import { createAuthModule } from '@elymono/auth'
 import { DB_KEY, createDatabase, runMigrations, type CreateDatabaseResult } from '@stack/db'
 import { AppConfigSchema } from './config/schema.js'
 import { createHelloModule } from './modules/hello/index.js'
-import { createMeModule } from './modules/auth/index.js'
-import { createTenancyModule } from './modules/tenancy/index.js'
+import { modules as installedModules } from './modules.gen.js'
 
 type LogLevel = NonNullable<LoggerConfig['level']>
 
@@ -86,11 +89,13 @@ export function createApp(): AppHandle {
   })
 
   const DbModule = createDbModule(database)
-  const TenancyModule = createTenancyModule(AuthModule)
-  const MeModule = createMeModule(AuthModule)
+
+  // Installed module packages (see modules.gen.ts). Each is an AppModule
+  // produced by `elymono add`, carrying its own providers and routes.
+  const moduleGraph: AppModule[] = [AuthModule, ...installedModules]
 
   return defineApp({
-    modules: [LoggerModule, HelloModule, DbModule, AuthModule, TenancyModule, MeModule],
+    modules: [LoggerModule, HelloModule, DbModule, ...moduleGraph],
 
     // Core loads config/default.ts, merges config/<NODE_ENV>.ts, applies the
     // SERVER_PORT / SERVER_HOST environment overrides and validates the

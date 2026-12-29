@@ -1,6 +1,14 @@
 {
   "registryVersion": 1,
-  "modules": [],
+  "modules": [
+    {
+      "id": "tenancy",
+      "name": "tenancy",
+      "version": "0.1.0",
+      "title": "Tenancy",
+      "description": "Organizations, members and invitations on top of the signed-in user."
+    }
+  ],
   "stacks": [
     {
       "name": "api",
@@ -9,18 +17,20 @@
       "providers": {
         "queue": "queue-db"
       },
-      "modules": ["security"]
+      "modules": []
     },
     {
       "name": "saas",
       "title": "SaaS starter",
-      "description": "Sign-in, organizations, plans, background jobs, security headers and request limits.",
+      "description": "Sign-in, organizations, background jobs and security headers.",
       "providers": {
         "queue": "queue-db",
         "mailer": "mail-console",
         "cache": "cache-memory"
       },
-      "modules": ["auth", "tenancy", "billing", "security", "rate-limit"]
+      "modules": [
+        "tenancy"
+      ]
     }
   ]
 }

@@ -4,8 +4,8 @@ import { PageHeader } from '@stack/ui/components/page-header'
 import { Badge } from '@stack/ui/components/badge'
 import { Building2 } from 'lucide-react'
 import { headers } from 'next/headers'
-import { CreateOrgForm } from '../../../src/components/create-org-form'
-import { getOrgs } from '../../../src/lib/api'
+import { CreateOrgForm } from '@module/components/create-org-form'
+import { getOrgs } from '@module/lib/api'
 
 export default async function OrgsPage() {
   const cookie = (await headers()).get('cookie')

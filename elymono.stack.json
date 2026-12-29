@@ -18,17 +18,19 @@
       "providers": {
         "queue": "queue-db"
       },
-      "modules": ["security"]
+      "modules": []
     },
     "saas": {
       "title": "SaaS starter",
-      "description": "Sign-in, organizations, plans, background jobs, security headers and request limits.",
+      "description": "Sign-in, organizations, background jobs and security headers.",
       "providers": {
         "queue": "queue-db",
         "mailer": "mail-console",
         "cache": "cache-memory"
       },
-      "modules": ["auth", "tenancy", "billing", "security", "rate-limit"]
+      "modules": [
+        "tenancy"
+      ]
     }
   }
 }

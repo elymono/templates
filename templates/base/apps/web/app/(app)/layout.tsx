@@ -22,8 +22,8 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
         </Link>
         <nav className="flex flex-1 flex-col gap-1">
           <NavLink href="/dashboard">Dashboard</NavLink>
-          <NavLink href="/orgs">Organizations</NavLink>
           <NavLink href="/settings">Settings</NavLink>
+          {/* Module nav links are appended by `elymono gen` (see modules.gen.ts). */}
         </nav>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">

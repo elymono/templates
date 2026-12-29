@@ -1,12 +1,11 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@stack/ui/components/card'
 import { PageHeader } from '@stack/ui/components/page-header'
 import { headers } from 'next/headers'
-import { getOrgs, getSession } from '../../../src/lib/api'
+import { getSession } from '../../../src/lib/api'
 
 export default async function SettingsPage() {
   const cookie = (await headers()).get('cookie')
-  const [user, orgs] = await Promise.all([getSession(cookie), getOrgs(cookie)])
-  const personal = orgs.find((o) => o.personal)
+  const user = await getSession(cookie)
 
   return (
     <>
@@ -30,11 +29,12 @@ export default async function SettingsPage() {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle>Personal organization</CardTitle>
-            <CardDescription>The workspace every user gets on first sign-in.</CardDescription>
+            <CardTitle>Workspaces</CardTitle>
+            <CardDescription>Organizations are provided by the tenancy module.</CardDescription>
           </CardHeader>
-          <CardContent className="text-sm">
-            {personal ? personal.name : 'Not created yet — visit Organizations to get one.'}
+          <CardContent className="text-sm text-muted-foreground">
+            Install it with <code className="rounded bg-muted px-1.5 py-0.5 text-xs">elymono add tenancy</code> to
+            manage organizations, members and invitations from here.
           </CardContent>
         </Card>
       </div>

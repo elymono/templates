@@ -1,11 +1,12 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@stack/ui/components/card'
 import { PageHeader } from '@stack/ui/components/page-header'
 import { headers } from 'next/headers'
-import { getOrgs, getSession } from '../../../src/lib/api'
+import { modules } from '../../../src/modules.gen'
+import { getSession } from '../../../src/lib/api'
 
 export default async function DashboardPage() {
   const cookie = (await headers()).get('cookie')
-  const [user, orgs] = await Promise.all([getSession(cookie), getOrgs(cookie)])
+  const user = await getSession(cookie)
 
   return (
     <>
@@ -16,21 +17,21 @@ export default async function DashboardPage() {
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <Card>
           <CardHeader>
-            <CardTitle>Organizations</CardTitle>
-            <CardDescription>Workspaces you belong to.</CardDescription>
+            <CardTitle>Account</CardTitle>
+            <CardDescription>The signed-in session.</CardDescription>
           </CardHeader>
           <CardContent>
-            <p className="text-3xl font-semibold">{orgs.length}</p>
+            <p className="text-sm">{user?.email ?? '—'}</p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle>Personal workspace</CardTitle>
-            <CardDescription>Your default organization.</CardDescription>
+            <CardTitle>Modules</CardTitle>
+            <CardDescription>Feature packages installed in this project.</CardDescription>
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground">
-              {orgs.find((o) => o.personal)?.name ?? 'Created on first sign-in.'}
+              {modules.length > 0 ? modules.join(', ') : 'None yet — run `elymono add <name>`.'}
             </p>
           </CardContent>
         </Card>

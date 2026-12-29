@@ -1,4 +1,13 @@
 {
   "extends": "@elymono/tsconfig/base.json",
-  "include": ["src/**/*.ts", "config/**/*.ts"]
+  "include": [
+    "src/**/*.ts",
+    "config/**/*.ts"
+  ],
+  "compilerOptions": {
+    "types": [
+      "bun",
+      "node"
+    ]
+  }
 }
