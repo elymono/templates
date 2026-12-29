@@ -2,11 +2,38 @@
   "name": "__PROJECT_NAME__",
   "private": true,
   "type": "module",
-  "workspaces": [
-    "apps/*",
-    "packages/*",
-    "modules/*/server"
-  ],
+  "workspaces": {
+    "packages": [
+      "apps/*",
+      "packages/*",
+      "modules/*/server"
+    ],
+    "catalog": {
+      "@elymono/auth": "^0.1.0",
+      "@elymono/core": "^0.1.0",
+      "@elymono/logger": "^0.1.0",
+      "@elymono/create-stack": "^0.1.0",
+      "@elymono/tsconfig": "^0.1.0",
+      "better-auth": "~1.7.31",
+      "drizzle-orm": "^0.45.4",
+      "drizzle-kit": "^0.31.11",
+      "elysia": "^2.0.0-rc.13",
+      "lucide-react": "^1.96.0",
+      "next": "16.5.1",
+      "react": "19.3.1",
+      "react-dom": "19.3.1",
+      "sonner": "^2.0.8",
+      "class-variance-authority": "^0.7.1",
+      "cn": "^0.5.2",
+      "tailwindcss": "^4.3.5",
+      "@tailwindcss/postcss": "^4.3.5",
+      "@types/bun": "1.3.4",
+      "@types/node": "24.3.1",
+      "@types/react": "19.2.7",
+      "@types/react-dom": "19.2.3",
+      "typescript": "5.9.3"
+    }
+  },
   "scripts": {
     "dev": "elymono dev",
     "gen": "elymono gen",
@@ -17,9 +44,9 @@
     "test": "elymono test"
   },
   "devDependencies": {
-    "@elymono/create-stack": "^0.1.0",
-    "@elymono/tsconfig": "^0.1.0",
-    "@types/bun": "1.3.4",
-    "typescript": "5.9.3"
+    "@elymono/create-stack": "catalog:",
+    "@elymono/tsconfig": "catalog:",
+    "@types/bun": "catalog:",
+    "typescript": "catalog:"
   }
 }
