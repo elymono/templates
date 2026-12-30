@@ -4,13 +4,14 @@
 // translate HTTP into service calls. No instance is captured in a closure,
 // so the module can be instantiated more than once without sharing state.
 
-import { Elysia, t } from 'elysia'
+import { Elysia } from 'elysia'
+import { Type } from '@elymono/schema'
 import { useLogger } from '@elymono/logger'
 import { resolve } from '../../shared/di.js'
 import { HELLO_SERVICE_KEY, type HelloService } from './hello.service.js'
 
-const HelloQuerySchema = t.Object({
-  name: t.Optional(t.String()),
+const HelloQuerySchema = Type.Object({
+  name: Type.Optional(Type.String()),
 })
 
 export function createHelloRoutes() {

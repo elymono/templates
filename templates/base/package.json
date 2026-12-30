@@ -9,11 +9,13 @@
       "modules/*/server"
     ],
     "catalog": {
-      "@elymono/auth": "^0.1.0",
-      "@elymono/core": "^0.1.0",
-      "@elymono/logger": "^0.1.0",
-      "@elymono/create-stack": "^0.1.0",
-      "@elymono/tsconfig": "^0.1.0",
+      "@elymono/auth": "^0.2.0",
+      "@elymono/core": "^0.2.0",
+      "@elymono/logger": "^0.2.0",
+      "@elymono/schema": "^0.2.0",
+      "@elymono/worker": "^0.2.0",
+      "@elymono/create-stack": "^0.2.0",
+      "@elymono/tsconfig": "^0.2.0",
       "better-auth": "~1.7.31",
       "drizzle-orm": "^0.45.4",
       "drizzle-kit": "^0.31.11",
@@ -44,8 +46,8 @@
     "test": "elymono test"
   },
   "devDependencies": {
-    "@elymono/create-stack": "catalog:",
-    "@elymono/tsconfig": "catalog:",
+    "@elymono/create-stack": "^0.2.0",
+    "@elymono/tsconfig": "^0.2.0",
     "@types/bun": "catalog:",
     "typescript": "catalog:"
   }
