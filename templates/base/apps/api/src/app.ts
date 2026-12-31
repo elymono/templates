@@ -63,7 +63,7 @@ function createDbModule(database: CreateDatabaseResult): AppModule {
   })
 }
 
-export function createApp(): AppHandle {
+export function createApp(): AppHandle<any> {
   const LoggerModule = createLoggerModule({
     level: resolveLogLevel(),
     scope: ['api'],

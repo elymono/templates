@@ -10,7 +10,7 @@ export function SignInForm({ next }: { next: string }) {
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: import("react").FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setPending(true)
     setError(null)
@@ -69,7 +69,7 @@ export function SignUpForm() {
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: import("react").FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setPending(true)
     setError(null)
