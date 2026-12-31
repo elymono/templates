@@ -4,28 +4,28 @@
 // validated by Core against the merged configuration. A mismatch aborts
 // startup with a ConfigValidationError.
 
-import { t } from 'elysia'
+import { Type } from '@elymono/schema'
 
-export const AppConfigSchema = t.Object({
-  server: t.Optional(
-    t.Object({
-      port: t.Optional(t.Number({ minimum: 0, maximum: 65535 })),
-      host: t.Optional(t.String()),
+export const AppConfigSchema = Type.Object({
+  server: Type.Optional(
+    Type.Object({
+      port: Type.Optional(Type.Number({ minimum: 0, maximum: 65535 })),
+      host: Type.Optional(Type.String()),
     }),
   ),
-  hello: t.Optional(
-    t.Object({
-      greeting: t.Optional(t.String()),
+  hello: Type.Optional(
+    Type.Object({
+      greeting: Type.Optional(Type.String()),
     }),
   ),
-  web: t.Optional(
-    t.Object({
-      origin: t.Optional(t.String()),
+  web: Type.Optional(
+    Type.Object({
+      origin: Type.Optional(Type.String()),
     }),
   ),
-  database: t.Optional(
-    t.Object({
-      url: t.Optional(t.String()),
+  database: Type.Optional(
+    Type.Object({
+      url: Type.Optional(Type.String()),
     }),
   ),
 })

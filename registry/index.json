@@ -4,7 +4,7 @@
     {
       "id": "tenancy",
       "name": "tenancy",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": "Tenancy",
       "description": "Organizations, members and invitations on top of the signed-in user.",
       "source": {
