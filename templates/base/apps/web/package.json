@@ -10,6 +10,7 @@
     "typecheck": "bun x tsc --noEmit"
   },
   "dependencies": {
+    "@elymono/schema": "catalog:",
     "@stack/db": "workspace:*",
     "@stack/ui": "workspace:*",
     "lucide-react": "catalog:",
